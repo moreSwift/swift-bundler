@@ -91,17 +91,29 @@ extension SwiftPackageManager {
       // Each dependency task can return transitive dependencies to process.
       // These dependencies have already been de-duplicated so all we have to
       // do here is queue them for processing.
+      //
+      // Loading a package launches multiple Swift processes, so we only load as
+      // many packages at once as there are processors. Otherwise large package
+      // graphs can exhaust the machine's memory.
+      let maximumRunningTasks = max(ProcessInfo.processInfo.activeProcessorCount, 1)
+      var runningTasks = 1
+      var pendingDependencies: [PackageDependency] = []
       for await result in taskGroup {
+        runningTasks -= 1
+
         switch result {
           case .failure(let error):
             taskGroup.cancelAll()
             return .failure(error)
           case .success(let transitiveDependencies):
-            for dependency in transitiveDependencies {
-              taskGroup.addTask {
-                await processDependency(dependency)
-              }
-            }
+            pendingDependencies += transitiveDependencies
+        }
+
+        while runningTasks < maximumRunningTasks, let dependency = pendingDependencies.popLast() {
+          runningTasks += 1
+          taskGroup.addTask {
+            await processDependency(dependency)
+          }
         }
       }
 
