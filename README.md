@@ -20,13 +20,13 @@ If you find Swift Bundler useful, please consider supporting its development by 
 
 ## Documentation 📚
 
-The documentation is hosted on [the Swift Bundler website](https://swiftbundler.dev/documentation/swift-bundler).
+The documentation is hosted on [the Swift Bundler website](https://docs.swiftbundler.dev/documentation/swift-bundler).
 
 Join [the moreSwift Discord server](https://moreswift.dev/discord) if you have any questions.
 
 ## Installation 📦
 
-See [Runtime dependencies](https://swiftbundler.dev/documentation/swift-bundler/installation#Runtime-dependencies) for a list of runtime dependencies and associated installation instructions.
+See [Runtime dependencies](https://docs.swiftbundler.dev/documentation/swift-bundler/installation#Runtime-dependencies) for a list of runtime dependencies and associated installation instructions.
 
 ### macOS / Linux
 
@@ -42,7 +42,7 @@ powershell -c "irm sbun.dev/install.ps1|iex"
 
 ### Manual installation or from source
 
-For more installation methods, see [the documentation](https://swiftbundler.dev/documentation/swift-bundler/installation).
+For more installation methods, see [the documentation](https://docs.swiftbundler.dev/documentation/swift-bundler/installation).
 
 ## Getting started 🚦
 
@@ -76,7 +76,7 @@ open Package.swift
 
 ### Learning more
 
-To learn more about Swift Bundler refer to the [documentation](https://swiftbundler.dev/documentation/swift-bundler).
+To learn more about Swift Bundler refer to the [documentation](https://docs.swiftbundler.dev/documentation/swift-bundler).
 
 ## Contributing 🛠
 
